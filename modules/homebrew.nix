@@ -25,6 +25,10 @@
         name = "abue-ammar/tinycast";
         trusted = true;
       }
+      {
+        name = "stablyai/orca";
+        trusted = true;
+      }
     ];
 
     brews = [
@@ -51,6 +55,7 @@
         "orbstack"
         "protonvpn"
         "shottr"
+        "stablyai/orca/orca"
         "the-unarchiver"
         "zed@preview"
         "ghostty"

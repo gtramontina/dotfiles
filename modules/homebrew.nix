@@ -22,10 +22,6 @@
 
     taps = [
       {
-        name = "abue-ammar/tinycast";
-        trusted = true;
-      }
-      {
         name = "stablyai/orca";
         trusted = true;
       }
@@ -41,7 +37,6 @@
       [
         "1password"
         "8bitdo-ultimate-software-v2"
-        "abue-ammar/tinycast/tinycast"
         "appcleaner"
         "balenaetcher"
         "betterdisplay"
@@ -57,6 +52,7 @@
         "shottr"
         "stablyai/orca/orca"
         "the-unarchiver"
+        "tinycast"
         "zed@preview"
         "ghostty"
         "signal"

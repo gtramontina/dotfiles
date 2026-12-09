@@ -28,9 +28,7 @@
     ];
 
     brews = [
-      "gemini-cli"
       "mole"
-      "herdr"
     ];
 
     casks =
@@ -41,9 +39,6 @@
         "balenaetcher"
         "betterdisplay"
         "brave-browser"
-        "gitbutler" # Includes the but CLI.
-        "handy"
-        "herdr-app"
         "little-snitch"
         "micro-snitch"
         "monodraw"
@@ -57,10 +52,8 @@
         "ghostty"
         "signal"
         "tailscale-app"
-        "stremio"
       ]
       ++ lib.optionals (profile == "work") [
-        "lm-studio"
         "notion-calendar"
         "slack"
         "licecap"

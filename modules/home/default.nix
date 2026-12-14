@@ -32,6 +32,9 @@
 
         alejandra # .nix "prettier"
       ])
+      ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
+        pkgs.anomaly-hex
+      ]
       ++ lib.optionals (profile == "work") (with pkgs; [
         # work-only packages
         ast-grep

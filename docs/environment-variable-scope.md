@@ -4,7 +4,7 @@ Verified **2026-11-11** against this repository's locked nix-darwin `ff0e21a` an
 
 ## Recommendation
 
-**Declare the defaults only in `home.sessionVariables` on both operating systems.** The shared home module sets `DISABLE_TELEMETRY=1`, `DO_NOT_TRACK=1`, and `OTEL_SDK_DISABLED=true`; no `launchd.user.envVariables` assignments are declared. No additional application-specific aliases, shared-map abstraction, or global login machinery is justified by the currently verified consumers.
+**Declare the defaults only in `home.sessionVariables` on both operating systems.** The shared home module sets `DISABLE_TELEMETRY=1`, `DO_NOT_TRACK=1`, and `OTEL_SDK_DISABLED=true`; no `launchd.user.envVariables` assignments are declared. One exception: nix-darwin's `brew bundle` activation runs under sudo without the shell environment, so [`homebrew.onActivation.extraEnv`](../modules/homebrew.nix) sets `HOMEBREW_NO_ENV_HINTS=1` and `HOMEBREW_NO_ANALYTICS=1` for that invocation. No additional application-specific aliases, shared-map abstraction, or global login machinery is justified by the currently verified consumers.
 
 This gives durable defaults for ordinary managed shells and their descendants. The [existing telemetry research](telemetry-opt-outs.md) verifies these variables for CLI tools; no GUI-only consumer requiring them has been established. Use native GUI preferences where available: [Zed's module](../modules/home/zed-editor.nix) already disables `telemetry.metrics` and `telemetry.diagnostics`, the settings [Zed documents](https://zed.dev/docs/telemetry#configuring-telemetry-settings) for client-side usage metrics and crash reports.
 

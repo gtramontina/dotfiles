@@ -13,6 +13,11 @@
       autoUpdate = true;
       cleanup = "zap";
       extraFlags = ["--force-cleanup"];
+      # Activation runs under sudo, so the user-shell HOMEBREW_* vars don't apply.
+      extraEnv = {
+        HOMEBREW_NO_ENV_HINTS = "1";
+        HOMEBREW_NO_ANALYTICS = "1";
+      };
     };
 
     extraConfig = ''
@@ -36,9 +41,9 @@
         "1password"
         "8bitdo-ultimate-software-v2"
         "appcleaner"
-        "balenaetcher"
         "betterdisplay"
         "brave-browser"
+        "etcher"
         "little-snitch"
         "micro-snitch"
         "monodraw"

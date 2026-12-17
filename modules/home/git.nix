@@ -1,19 +1,5 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}: {
-  home = {
-    packages =
-      (with pkgs; [
-        git-extras
-      ])
-      ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux (with pkgs; [
-        gitbutler
-        but
-      ]);
-  };
+{pkgs, ...}: {
+  home.packages = [pkgs.git-extras];
 
   programs.git = {
     enable = true;

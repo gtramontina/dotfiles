@@ -59,6 +59,7 @@
         "tailscale-app"
       ]
       ++ lib.optionals (profile == "work") [
+        "antigravity-cli"
         "notion-calendar"
         "slack"
         "licecap"
